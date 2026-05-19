@@ -21,7 +21,7 @@ namespace IotBackend.Controllers
             // 2. HAVA DURUMU API'SİNDEN BULUT ORANINI ÇEKME
             try
             {
-                // Manisa koordinatları (Farklıysa kendi enlem/boylamını yazabilirsin)
+                // Manisa koordinatları
                 string url = "https://api.open-meteo.com/v1/forecast?latitude=38.614&longitude=27.4296&current=cloud_cover";
                 
                 var weatherResponse = await _httpClient.GetStringAsync(url);
@@ -43,8 +43,7 @@ namespace IotBackend.Controllers
             // 3. YAPAY ZEKA KARAR MEKANİZMASI
             if (AppState.State.isAiMode)
             {
-                // NOT: Python kodundan çıkan formül ağırlıklarını buraya yazmalısın!
-                double w_saat = -2.5, w_ldr = -0.05, w_bulut = 0.8, w_sicaklik = -1.2, w_hareket = 100.0;
+                double w_saat = -2.5, w_ldr = -0.12, w_bulut = 0.8, w_sicaklik = -1.2, w_hareket = 100.0;
                 double bias = 150.0;
                 
                 int saat = DateTime.Now.Hour;
